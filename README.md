@@ -8,6 +8,8 @@ Shared logos and icons for Columbia’s Computational Mathematics and Multiscale
 
 Use the [SVG logo](branding/logos/cm3.svg) for print or custom sizes.
 
+Assembly animation ([SVG](branding/logos/cm3-assembly.svg), [animated PNG](branding/logos/cm3-assembly.png))
+
 | PNG files | Size in pixels |
 | --- | --- |
 | [Logos](branding/logos/) | 170 × 176, 425 × 440, 850 × 880, 1700 × 1760 |
