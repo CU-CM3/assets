@@ -308,6 +308,7 @@ TSWLatexianTemp*
 /tests/
 
 # Temporary files and local-only tooling
+/feed/
 /tmp/
 /temp/
 /scratch/
@@ -320,3 +321,9 @@ node_modules/
 
 # Generated build output
 /dist/
+
+# Keep the published sculpture viewer and animation exports
+/branding/sculpture/*
+!/branding/sculpture/cm3-transform.html
+!/branding/sculpture/cm3-transform.webp
+!/branding/sculpture/cm3-transform.svg
