@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="425" height="440" viewBox="-0.8 0.15 425 440" role="img" aria-labelledby="title" aria-describedby="description">
   <title id="title">CM3 emblem unfolding from the upper-left block</title>
-  <desc id="description">A small M sits inside the open upper-left block and grows as its two rails unfold. The rails turn to reveal the other two Ms. Two short end flaps unfold, and the Columbia Engineering crown stamps into the gap.</desc>
+  <desc id="description">The first M and its white face fit the opening corner. The top and left rails each show four zigzag sections along their outer edges. The triangles fold inward as the white faces and their letters appear. The Columbia Engineering crown settles into the lower-right opening.</desc>
   <metadata>
     <dc:source xmlns:dc="http://purl.org/dc/elements/1.1/">https://cm3.apam.columbia.edu/content/about</dc:source>
     <dc:source xmlns:dc="http://purl.org/dc/elements/1.1/">../CU/engineering-crown.svg</dc:source>
@@ -43,19 +43,40 @@
 
   <style>
     #construction { display: none; }
+    .brace, .outside, .inside { fill: none; }
+    .brace { stroke: var(--brace-color); stroke-width: var(--brace-width); }
+    .outside { stroke: #508ab3; stroke-width: 1.7; }
+    .inside { stroke: #4c87b4; stroke-width: 1.65; }
     @media (prefers-reduced-motion: no-preference) {
       #construction {
         display: inline;
+        --open-angle: 56deg;
         animation: put-away .10s linear 2.05s both;
       }
+      /* The left rail and the roof peak have less room to swing outside the cube. */
+      #left-strip { --open-angle: 35deg; }
+      .roof-peak { --open-angle: 10deg; }
       .leaf {
         transform-box: view-box;
-        animation: unfold .34s cubic-bezier(.35, .05, .25, 1) var(--start) backwards;
+        /* The hinge is the local x-axis. The two lift components project the rail's outward normal onto the screen. */
+        --to-hinge: matrix(1, 0, var(--foot), 1, 0, 0) rotate(calc(0deg - var(--hinge)));
+        --to-screen: rotate(var(--hinge)) matrix3d(
+          1, 0, 0, 0,
+          calc(0 - var(--foot)), 1, 0, 0,
+          var(--lift-x), var(--lift-y), 1, 0,
+          0, 0, 0, 1);
+        --fold-easing: cubic-bezier(.34, .1, .32, 1);
+        animation: unfold .14s var(--fold-easing) var(--start) backwards,
+                   reveal-leaf 19.6ms var(--fold-easing) var(--start) backwards;
       }
-      #first-print {
+      .opening-fold {
+        animation-duration: .20s, .08s;
+        animation-timing-function: var(--fold-easing), ease-in-out;
+      }
+      #first-print, #first-face-area {
         transform-box: view-box;
-        transform-origin: 80.1px 141.15px;
-        animation: first-m-grows .68s cubic-bezier(.30, .12, .28, 1) backwards;
+        transform-origin: 79.3px 141.3px;
+        animation: first-m-grows .40s cubic-bezier(.1, 0, .86, 1) .18s backwards;
       }
       #finished-shell { animation: appear .18s ease 1.92s backwards; }
       #crown-stamp {
@@ -65,18 +86,12 @@
       }
     }
     @keyframes unfold {
-      from {
-        opacity: 0;
-        transform: perspective(260px) rotate3d(var(--hx), var(--hy), 0, var(--angle));
-      }
-      12% { opacity: 1; }
-      to {
-        opacity: 1;
-        transform: perspective(260px) rotate3d(var(--hx), var(--hy), 0, 0deg);
-      }
+      from { transform: var(--to-screen) rotateX(var(--open-angle)) var(--to-hinge); }
+      to { transform: var(--to-screen) rotateX(0deg) var(--to-hinge); }
     }
+    @keyframes reveal-leaf { from { opacity: 0; } to { opacity: 1; } }
     @keyframes first-m-grows {
-      from { transform: scale(.355); }
+      from { transform: scale(0.35881435); }
       to   { transform: scale(1); }
     }
     @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
@@ -90,130 +105,230 @@
     }
   </style>
   <defs>
-    <clipPath id="upper-left-cell-1"><polygon points="29.511,112.552 79.283,142.752 127.647,114.89 81.768,83.532"/></clipPath>
-    <clipPath id="upper-left-cell-2"><polygon points="79.323,84.889 125.244,116.276 173.069,88.676 127.359,58.238"/></clipPath>
-    <clipPath id="upper-left-cell-3"><polygon points="124.901,59.604 170.652,90.07 209.878,67.473 164.555,37.539"/></clipPath>
-    <clipPath id="upper-left-cell-4"><polygon points="162.091,38.907 208.746,69.721 208.854,12.975"/></clipPath>
-    <clipPath id="left-cell-1"><polygon points="30.75,110.379 80.55,140.596 80.55,195.421 30.75,165.204"/></clipPath>
-    <clipPath id="left-cell-2"><polygon points="30.75,162.279 80.55,192.496 80.55,244.921 30.75,214.704"/></clipPath>
-    <clipPath id="left-cell-3"><polygon points="30.75,211.779 80.55,241.996 80.55,289.621 30.75,259.404"/></clipPath>
-    <clipPath id="left-cell-4"><polygon points="30.75,256.479 81.801,287.456 30.75,315.41"/></clipPath>
-    <clipPath id="roof-cell-1"><polygon points="206.354,12.877 206.249,68.106 255.023,97.414 250.799,39.967"/></clipPath>
-    <clipPath id="roof-cell-2"><polygon points="248.175,38.364 252.401,95.838 303.406,126.441 302.033,71.288"/></clipPath>
-    <clipPath id="roof-cell-3"><polygon points="299.493,69.74 300.867,124.918 350.818,154.909 346.801,98.568"/></clipPath>
-    <clipPath id="roof-cell-4"><polygon points="344.181,96.972 348.298,154.727 393.809,127.204"/></clipPath>
-    <clipPath id="base-cell-1"><polygon points="29.495,313.246 79.338,285.954 125.882,314.702 79.306,343.364"/></clipPath>
-    <clipPath id="base-cell-2"><polygon points="76.899,341.91 123.501,313.231 167.4,340.351 123.539,370.084"/></clipPath>
-    <clipPath id="base-cell-3"><polygon points="121.185,368.659 165.069,338.911 219.742,372.726 164.991,395.196"/></clipPath>
-    <clipPath id="base-cell-4"><polygon points="162.331,393.585 218.25,370.636 218.25,427.417"/></clipPath>
-    <clipPath id="upper-return-cell-1"><polygon points="392.65,124.983 348.15,151.895 348.15,189.941 392.65,164.83"/></clipPath>
-    <clipPath id="upper-return-cell-2"><polygon points="392.65,161.959 348.15,187.07 348.15,225.066 392.65,201.756"/></clipPath>
-    <clipPath id="lower-return-cell-1"><polygon points="215.75,427.361 215.75,371.778 256.75,348.136 256.75,403.773"/></clipPath>
-    <clipPath id="lower-return-cell-2"><polygon points="254.25,405.211 254.25,349.578 295.25,325.936 295.25,381.623"/></clipPath>
-    <!-- The moving truss tips reveal the second and third Ms. -->
+    <!-- The wall and floor share a moving corner. Keep their point animations in sync. -->
     <polygon id="right-wall" points="207.5,67.4 207.5,67.4 207.5,222.7 207.5,222.7">
-      <animate attributeName="points" begin=".65s" dur=".77s" fill="freeze" calcMode="spline"
-               keyTimes="0;1" keySplines=".34 0 .44 1"
+      <animate attributeName="points" begin=".87s" dur=".55s" fill="freeze" calcMode="spline"
+               keyTimes="0;1" keySplines=".16 0 .9 1"
                to="207.5,67.4 349.4,152.6 349.4,296.1 207.5,222.7"/>
     </polygon>
+    <!-- The floor M extends slightly onto the right wall. Both faces share this area. -->
     <polygon id="floor" points="79.3,287.4 207.5,222.7 207.5,222.7 79.3,287.4">
-      <animate attributeName="points" begin=".71s" dur=".77s" fill="freeze" calcMode="spline"
-               keyTimes="0;1" keySplines=".34 0 .44 1"
-               to="79.3,287.4 207.5,222.7 349.4,296.1 217,372.5"/>
+      <animate attributeName="points" begin=".87s" dur=".55s" fill="freeze" calcMode="spline"
+               keyTimes="0;1" keySplines=".16 0 .9 1"
+               to="79.3,287.4 218.4,217.2 349.4,296.1 217,372.5"/>
     </polygon>
+    <!-- The backing beneath the crown grows from the inner rim with the two end flaps. -->
+    <polygon id="crown-side" points="349.4,152.6 349.4,152.6 349.4,296.1 217,372.5 217,372.5 349.4,296.1">
+      <animate attributeName="points" begin="1.42s" dur=".50s" fill="freeze" calcMode="spline"
+               keyTimes="0;1" keySplines=".34 0 .44 1"
+               to="349.4,152.6 391.4,127.2 391.4,324.9 217,425.2 217,372.5 349.4,296.1"/>
+    </polygon>
+    <!-- Paint the backing once so adjacent faces share opaque interior edges. -->
+    <clipPath id="construction-backing">
+      <use id="first-face-area" xlink:href="#left-wall"/>
+      <use xlink:href="#right-wall"/>
+      <use xlink:href="#floor"/>
+      <use xlink:href="#crown-side"/>
+    </clipPath>
     <clipPath id="second-print-area"><use xlink:href="#right-wall"/></clipPath>
     <clipPath id="third-print-area"><use xlink:href="#floor"/></clipPath>
   </defs>
 
   <g id="construction" display="none" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
-    <use id="first-print" xlink:href="#first-m"/>
-    <g clip-path="url(#second-print-area)"><use xlink:href="#second-m"/></g>
-    <g clip-path="url(#third-print-area)"><use xlink:href="#third-m"/></g>
-    <g id="upper-left-strip">
-      <use xlink:href="#frame" clip-path="url(#upper-left-cell-1)"/>
-      <path d="M81.7,85 125.3,114.8" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-      <g class="leaf" style="--start: 0s; --hx: 43.6; --hy: 29.8; --angle: -124deg; transform-origin: 82.5px 84.85px">
-        <use xlink:href="#frame" clip-path="url(#upper-left-cell-2)"/>
-        <path d="M127.3,59.7 170.7,88.6" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-        <g class="leaf" style="--start: .16s; --hx: 43.4; --hy: 28.9; --angle: -124deg; transform-origin: 128.1px 59.55px">
-          <use xlink:href="#frame" clip-path="url(#upper-left-cell-3)"/>
-          <path d="M164.5,39 207.5,67.4" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-          <g class="leaf" style="--start: .32s; --hx: 43; --hy: 28.4; --angle: -124deg; transform-origin: 165.3px 38.85px">
-            <use xlink:href="#frame" clip-path="url(#upper-left-cell-4)"/>
-            <path d="M207.6,15.1 207.5,67.4" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-          </g>
-        </g>
-      </g>
+    <use xlink:href="#white-backing" clip-path="url(#construction-backing)"/>
+    <g id="first-print">
+      <use xlink:href="#left-wall"/>
+      <use xlink:href="#first-m"/>
     </g>
-    <g id="left-strip">
-      <use xlink:href="#frame" clip-path="url(#left-cell-1)"/>
-      <path d="M32,164.5 79.3,193.2" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-      <g class="leaf" style="--start: .035s; --hx: 47.3; --hy: 28.7; --angle: 124deg; transform-origin: 32.8px 164.35px">
-        <use xlink:href="#frame" clip-path="url(#left-cell-2)"/>
-        <path d="M32,214 79.3,242.7" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-        <g class="leaf" style="--start: .195s; --hx: 47.3; --hy: 28.7; --angle: 124deg; transform-origin: 32.8px 213.85px">
-          <use xlink:href="#frame" clip-path="url(#left-cell-3)"/>
-          <path d="M32,258.7 79.3,287.4" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-          <g class="leaf" style="--start: .355s; --hx: 47.3; --hy: 28.7; --angle: 124deg; transform-origin: 32.8px 258.55px">
-            <use xlink:href="#frame" clip-path="url(#left-cell-4)"/>
-            <path d="M32,313.3 79.3,287.4" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-          </g>
-        </g>
-      </g>
+    <g clip-path="url(#second-print-area)">
+      <use xlink:href="#second-m"/>
     </g>
-    <g id="roof-strip">
-      <g class="leaf" style="--start: .63s; --hx: -0.1; --hy: 52.3; --angle: 128deg; transform-origin: 208.4px 14.95px">
-        <use xlink:href="#frame" clip-path="url(#roof-cell-1)"/>
-        <path d="M249.6,40.7 253.6,95.1" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-        <g class="leaf" style="--start: .79s; --hx: 4; --hy: 54.4; --angle: 128deg; transform-origin: 250.4px 40.55px">
-          <use xlink:href="#frame" clip-path="url(#roof-cell-2)"/>
-          <path d="M300.8,72 302.1,124.2" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-          <g class="leaf" style="--start: .95s; --hx: 1.3; --hy: 52.2; --angle: 128deg; transform-origin: 301.6px 71.85px">
-            <use xlink:href="#frame" clip-path="url(#roof-cell-3)"/>
-            <path d="M345.6,99.3 349.4,152.6" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-            <g class="leaf" style="--start: 1.11s; --hx: 3.8; --hy: 53.3; --angle: 128deg; transform-origin: 346.4px 99.15px">
-              <use xlink:href="#frame" clip-path="url(#roof-cell-4)"/>
-              <path d="M391.4,127.2 349.4,152.6" fill="none" stroke="#4785ae" stroke-width="1.15"/>
+    <g clip-path="url(#third-print-area)">
+      <use xlink:href="#third-m"/>
+    </g>
+    <!-- Each triangle swings around its shared brace. -->
+    <g id="upper-left-strip" fill="#53b2f4" style="--brace-color: #3d88c9; --brace-width: 2.35">
+      <polygon points="79.3,141.3 32,112.6 125.3,114.783619"/>
+      <path class="brace" d="M32,112.6 125.3,114.783619"/>
+      <path class="inside" d="M125.3,114.783619 79.3,141.3 32,112.6"/>
+      <polygon points="125.3,114.783619 32,112.6 78.584408,86.734511"/>
+      <path class="outside" d="M32,112.6 78.584408,86.734511"/>
+      <path class="brace" d="M78.584408,86.734511 125.3,114.783619 32,112.6"/>
+      <g class="leaf opening-fold" style="--start: 0s; --hinge: -149.01843deg; --foot: 0.57691; --lift-x: 0.58855; --lift-y: 0.98022; transform-origin: 125.3px 114.783619px">
+        <polygon points="125.3,114.783619 78.584408,86.734511 166.737189,90.89744"/>
+        <path class="brace" d="M125.3,114.783619 78.584408,86.734511 166.737189,90.89744"/>
+        <path class="inside" d="M166.737189,90.89744 125.3,114.783619"/>
+        <g class="leaf opening-fold" style="--start: 0.12s; --hinge: -177.29627deg; --foot: 0.09382; --lift-x: 0.06656; --lift-y: 1.40951; transform-origin: 166.737189px 90.89744px">
+          <polygon points="166.737189,90.89744 78.584408,86.734511 120.781879,63.304822"/>
+          <path class="outside" d="M78.584408,86.734511 120.781879,63.304822"/>
+          <path class="brace" d="M120.781879,63.304822 166.737189,90.89744 78.584408,86.734511"/>
+          <g class="leaf" style="--start: 0.18s; --hinge: -149.01843deg; --foot: 0.57691; --lift-x: 0.58855; --lift-y: 0.98022; transform-origin: 166.737189px 90.89744px">
+            <polygon points="166.737189,90.89744 120.781879,63.304822 207.5,67.4"/>
+            <path class="brace" d="M166.737189,90.89744 120.781879,63.304822 207.5,67.4"/>
+            <path class="inside" d="M207.5,67.4 166.737189,90.89744"/>
+            <g class="leaf" style="--start: 0.27s; --hinge: -177.29627deg; --foot: 0.09382; --lift-x: 0.06656; --lift-y: 1.40951; transform-origin: 207.5px 67.4px">
+              <polygon points="207.5,67.4 120.781879,63.304822 162.292599,40.256444"/>
+              <path class="outside" d="M120.781879,63.304822 162.292599,40.256444"/>
+              <path class="brace" d="M162.292599,40.256444 207.5,67.4 120.781879,63.304822"/>
             </g>
           </g>
         </g>
       </g>
     </g>
-    <g id="base-strip">
-      <g class="leaf" style="--start: .69s; --hx: 47.3; --hy: -25.9; --angle: -128deg; transform-origin: 32.8px 313.15px">
-        <use xlink:href="#frame" clip-path="url(#base-cell-1)"/>
-        <path d="M79.3,341.9 123.5,314.7" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-        <g class="leaf" style="--start: .85s; --hx: 44.2; --hy: -27.2; --angle: -128deg; transform-origin: 80.1px 341.75px">
-          <use xlink:href="#frame" clip-path="url(#base-cell-2)"/>
-          <path d="M123.5,368.6 165.1,340.4" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-          <g class="leaf" style="--start: 1.01s; --hx: 41.6; --hy: -28.2; --angle: -128deg; transform-origin: 124.3px 368.45px">
-            <use xlink:href="#frame" clip-path="url(#base-cell-3)"/>
-            <path d="M165.1,393.8 217,372.5" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-            <g class="leaf" style="--start: 1.17s; --hx: 51.9; --hy: -21.3; --angle: -128deg; transform-origin: 165.9px 393.65px">
-              <use xlink:href="#frame" clip-path="url(#base-cell-4)"/>
-              <path d="M217,425.2 217,372.5" fill="none" stroke="#4785ae" stroke-width="1.15"/>
+    <g id="left-strip" fill="#369ff3" style="--brace-color: #1f7ecd; --brace-width: 2.25">
+      <polygon points="32,112.6 79.3,141.3 32,164.491119"/>
+      <path class="inside" d="M32,112.6 79.3,141.3"/>
+      <path class="brace" d="M79.3,141.3 32,164.491119"/>
+      <path class="outside" d="M32,164.491119 32,112.6"/>
+      <polygon points="32,164.491119 79.3,141.3 79.3,193.723"/>
+      <path class="inside" d="M79.3,141.3 79.3,193.723"/>
+      <path class="brace" d="M79.3,193.723 32,164.491119 79.3,141.3"/>
+      <g class="leaf opening-fold" style="--start: 0s; --hinge: 31.71649deg; --foot: -0.57592; --lift-x: -0.55668; --lift-y: 1.03457; transform-origin: 32px 164.491119px">
+        <polygon points="32,164.491119 79.3,193.723 32,211.329619"/>
+        <path class="brace" d="M32,164.491119 79.3,193.723 32,211.329619"/>
+        <path class="outside" d="M32,211.329619 32,164.491119"/>
+        <g class="leaf opening-fold" style="--start: 0.08s; --hinge: -20.41693deg; --foot: -0.1115; --lift-x: -0.81265; --lift-y: 0.1372; transform-origin: 32px 211.329619px">
+          <polygon points="32,211.329619 79.3,193.723 79.3,240.5615"/>
+          <path class="inside" d="M79.3,193.723 79.3,240.5615"/>
+          <path class="brace" d="M79.3,240.5615 32,211.329619 79.3,193.723"/>
+          <g class="leaf" style="--start: 0.17s; --hinge: 31.71649deg; --foot: -0.57592; --lift-x: -0.55668; --lift-y: 1.03457; transform-origin: 32px 211.329619px">
+            <polygon points="32,211.329619 79.3,240.5615 32,258.168119"/>
+            <path class="brace" d="M32,211.329619 79.3,240.5615 32,258.168119"/>
+            <path class="outside" d="M32,258.168119 32,211.329619"/>
+            <g class="leaf" style="--start: 0.23s; --hinge: -20.41693deg; --foot: -0.1115; --lift-x: -0.81265; --lift-y: 0.1372; transform-origin: 32px 258.168119px">
+              <polygon points="32,258.168119 79.3,240.5615 79.3,287.4"/>
+              <path class="inside" d="M79.3,240.5615 79.3,287.4"/>
+              <path class="brace" d="M79.3,287.4 32,258.168119 79.3,240.5615"/>
+              <g class="leaf" style="--start: 0.36s; --hinge: 31.71649deg; --foot: -0.57592; --lift-x: -0.55668; --lift-y: 1.03457; transform-origin: 32px 258.168119px">
+                <polygon points="32,258.168119 79.3,287.4 32,313.3"/>
+                <path class="brace" d="M32,258.168119 79.3,287.4 32,313.3"/>
+                <path class="outside" d="M32,313.3 32,258.168119"/>
+              </g>
             </g>
           </g>
         </g>
       </g>
     </g>
-    <g id="upper-return-strip">
-      <g class="leaf" style="--start: 1.42s; --hx: -42; --hy: 25.4; --angle: -132deg; transform-origin: 392.2px 127.05px">
-        <use xlink:href="#frame" clip-path="url(#upper-return-cell-1)"/>
-        <path d="M391.4,164.1 349.4,187.8" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-        <g class="leaf" style="--start: 1.58s; --hx: -42; --hy: 23.7; --angle: -132deg; transform-origin: 392.2px 163.95px">
-          <use xlink:href="#frame" clip-path="url(#upper-return-cell-2)"/>
-          <path d="M391.4,201 349.4,223" fill="none" stroke="#4785ae" stroke-width="1.15"/>
+    <g id="roof-strip" fill="#53b2f4" style="--brace-color: #3d88c9; --brace-width: 2.35">
+      <g class="leaf" style="--start: 0.63s; --hinge: -149.01843deg; --foot: 0.57691; --lift-x: 0.58855; --lift-y: 0.98022; transform-origin: 207.5px 67.4px">
+        <polygon points="207.5,67.4 162.292599,40.256444 251.636389,41.957885"/>
+        <path class="brace" d="M207.5,67.4 162.292599,40.256444 251.636389,41.957885Z"/>
+        <g class="leaf roof-peak" style="--start: 0.72s; --hinge: -178.90901deg; --foot: 0.03805; --lift-x: 0.02692; --lift-y: 1.41344; transform-origin: 251.636389px 41.957885px">
+          <polygon points="251.636389,41.957885 162.292599,40.256444 207.6,15.1"/>
+          <path class="brace" d="M251.636389,41.957885 162.292599,40.256444"/>
+          <path class="outside" d="M162.292599,40.256444 207.6,15.1 251.636389,41.957885"/>
+        </g>
+        <g class="leaf" style="--start: 0.725s; --hinge: -29.961deg; --foot: -0.57735; --lift-x: 0.5769; --lift-y: -1.00079; transform-origin: 207.5px 67.4px">
+          <polygon points="207.5,67.4 251.636389,41.957885 300.556749,71.794513"/>
+          <path class="outside" d="M251.636389,41.957885 300.556749,71.794513"/>
+          <path class="brace" d="M300.556749,71.794513 207.5,67.4 251.636389,41.957885"/>
+          <g class="leaf" style="--start: 0.82s; --hinge: 2.70373deg; --foot: 0.09382; --lift-x: -0.06656; --lift-y: -1.40951; transform-origin: 207.5px 67.4px">
+            <polygon points="207.5,67.4 300.556749,71.794513 256.814395,97.009489"/>
+            <path class="brace" d="M207.5,67.4 300.556749,71.794513 256.814395,97.009489"/>
+            <path class="inside" d="M256.814395,97.009489 207.5,67.4"/>
+            <g class="leaf" style="--start: 0.915s; --hinge: -29.961deg; --foot: -0.57735; --lift-x: 0.5769; --lift-y: -1.00079; transform-origin: 256.814395px 97.009489px">
+              <polygon points="256.814395,97.009489 300.556749,71.794513 345.547446,99.234432"/>
+              <path class="outside" d="M300.556749,71.794513 345.547446,99.234432"/>
+              <path class="brace" d="M345.547446,99.234432 256.814395,97.009489 300.556749,71.794513"/>
+              <g class="leaf" style="--start: 1.01s; --hinge: 1.43637deg; --foot: 0.05005; --lift-x: -0.03543; --lift-y: -1.41288; transform-origin: 256.814395px 97.009489px">
+                <polygon points="256.814395,97.009489 345.547446,99.234432 302.167476,124.240514"/>
+                <path class="brace" d="M256.814395,97.009489 345.547446,99.234432 302.167476,124.240514"/>
+                <path class="inside" d="M302.167476,124.240514 256.814395,97.009489"/>
+                <g class="leaf" style="--start: 1.105s; --hinge: -29.961deg; --foot: -0.57735; --lift-x: 0.5769; --lift-y: -1.00079; transform-origin: 302.167476px 124.240514px">
+                  <polygon points="302.167476,124.240514 345.547446,99.234432 391.4,127.2"/>
+                  <path class="outside" d="M345.547446,99.234432 391.4,127.2"/>
+                  <path class="brace" d="M391.4,127.2 302.167476,124.240514 345.547446,99.234432"/>
+                  <g class="leaf" style="--start: 1.2s; --hinge: 1.89958deg; --foot: 0.06611; --lift-x: -0.04683; --lift-y: -1.41189; transform-origin: 302.167476px 124.240514px">
+                    <polygon points="302.167476,124.240514 391.4,127.2 349.4,152.6"/>
+                    <path class="brace" d="M302.167476,124.240514 391.4,127.2"/>
+                    <path class="inside" d="M391.4,127.2 349.4,152.6 302.167476,124.240514"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
         </g>
       </g>
     </g>
-    <g id="lower-return-strip">
-      <g class="leaf" style="--start: 1.48s; --hx: 0; --hy: -52.7; --angle: 132deg; transform-origin: 217.8px 425.05px">
-        <use xlink:href="#frame" clip-path="url(#lower-return-cell-1)"/>
-        <path d="M255.5,403.05 255.5,350.3" fill="none" stroke="#4785ae" stroke-width="1.15"/>
-        <g class="leaf" style="--start: 1.64s; --hx: 0; --hy: -52.75; --angle: 132deg; transform-origin: 256.3px 402.9px">
-          <use xlink:href="#frame" clip-path="url(#lower-return-cell-2)"/>
-          <path d="M294,380.9 294,328.1" fill="none" stroke="#4785ae" stroke-width="1.15"/>
+    <g id="base-strip" fill="#369ff3" style="--brace-color: #1f7ecd; --brace-width: 2.25">
+      <g class="leaf" style="--start: 0.69s; --hinge: -28.70373deg; --foot: -0.01508; --lift-x: -0.81643; --lift-y: 0.01847; transform-origin: 32px 313.3px">
+        <polygon points="32,313.3 79.3,287.4 79.3,341.910108"/>
+        <path class="brace" d="M32,313.3 79.3,287.4 79.3,341.910108"/>
+        <path class="outside" d="M79.3,341.910108 32,313.3"/>
+        <g class="leaf" style="--start: 0.77s; --hinge: -90deg; --foot: 0.57735; --lift-x: -0.57735; --lift-y: -1; transform-origin: 79.3px 341.910108px">
+          <polygon points="79.3,341.910108 79.3,287.4 126.111845,316.330196"/>
+          <path class="inside" d="M79.3,287.4 126.111845,316.330196"/>
+          <path class="brace" d="M126.111845,316.330196 79.3,341.910108 79.3,287.4"/>
+          <g class="leaf" style="--start: 0.85s; --hinge: -28.654deg; --foot: -0.01566; --lift-x: -0.81642; --lift-y: 0.01918; transform-origin: 79.3px 341.910108px">
+            <polygon points="79.3,341.910108 126.111845,316.330196 126.111845,370.224949"/>
+            <path class="brace" d="M79.3,341.910108 126.111845,316.330196 126.111845,370.224949"/>
+            <path class="outside" d="M126.111845,370.224949 79.3,341.910108"/>
+            <g class="leaf" style="--start: 0.93s; --hinge: -90deg; --foot: 0.57735; --lift-x: -0.57735; --lift-y: -1; transform-origin: 126.111845px 370.224949px">
+              <polygon points="126.111845,370.224949 126.111845,316.330196 172.39524,344.933805"/>
+              <path class="inside" d="M126.111845,316.330196 172.39524,344.933805"/>
+              <path class="brace" d="M172.39524,344.933805 126.111845,370.224949 126.111845,316.330196"/>
+              <g class="leaf" style="--start: 1.01s; --hinge: -28.654deg; --foot: -0.01566; --lift-x: -0.81642; --lift-y: 0.01918; transform-origin: 126.111845px 370.224949px">
+                <polygon points="126.111845,370.224949 172.39524,344.933805 172.39524,398.220148"/>
+                <path class="brace" d="M126.111845,370.224949 172.39524,344.933805 172.39524,398.220148"/>
+                <path class="outside" d="M172.39524,398.220148 126.111845,370.224949"/>
+                <g class="leaf" style="--start: 1.09s; --hinge: -90deg; --foot: 0.57735; --lift-x: -0.57735; --lift-y: -1; transform-origin: 172.39524px 398.220148px">
+                  <polygon points="172.39524,398.220148 172.39524,344.933805 217,372.5"/>
+                  <path class="inside" d="M172.39524,344.933805 217,372.5"/>
+                  <path class="brace" d="M217,372.5 172.39524,398.220148 172.39524,344.933805"/>
+                  <g class="leaf" style="--start: 1.17s; --hinge: -29.96875deg; --foot: -0.00036; --lift-x: -0.8165; --lift-y: 0.00045; transform-origin: 172.39524px 398.220148px">
+                    <polygon points="172.39524,398.220148 217,372.5 217,425.2"/>
+                    <path class="brace" d="M172.39524,398.220148 217,372.5"/>
+                    <path class="inside" d="M217,372.5 217,425.2"/>
+                    <path class="outside" d="M217,425.2 172.39524,398.220148"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="upper-return-strip" fill="#317cba" style="--brace-color: #245f95; --brace-width: 2.25">
+      <g class="leaf" style="--start: 1.42s; --hinge: -31.16395deg; --foot: 0.5767; --lift-x: 0.56349; --lift-y: 1.02345; transform-origin: 349.4px 152.6px">
+        <polygon points="349.4,152.6 391.4,127.2 349.4,186.95"/>
+        <path class="brace" d="M391.4,127.2 349.4,186.95"/>
+        <path class="inside" d="M349.4,186.95 349.4,152.6 391.4,127.2"/>
+        <g class="leaf" style="--start: 1.51s; --hinge: -54.89551deg; --foot: 0.17448; --lift-x: 0.12484; --lift-y: 1.39758; transform-origin: 349.4px 186.95px">
+          <polygon points="349.4,186.95 391.4,127.2 391.4,163.25"/>
+          <path class="outside" d="M391.4,127.2 391.4,163.25"/>
+          <path class="brace" d="M391.4,163.25 349.4,186.95 391.4,127.2"/>
+          <g class="leaf" style="--start: 1.6s; --hinge: -29.43542deg; --foot: 0.5772; --lift-x: 0.58385; --lift-y: 0.98862; transform-origin: 349.4px 186.95px">
+            <polygon points="349.4,186.95 391.4,163.25 349.4,223"/>
+            <path class="brace" d="M349.4,186.95 391.4,163.25 349.4,223"/>
+            <path class="inside" d="M349.4,223 349.4,186.95"/>
+            <g class="leaf" style="--start: 1.69s; --hinge: -54.89551deg; --foot: 0.17448; --lift-x: 0.12484; --lift-y: 1.39758; transform-origin: 349.4px 223px">
+              <polygon points="349.4,223 391.4,163.25 391.4,201"/>
+              <path class="brace" d="M349.4,223 391.4,163.25"/>
+              <path class="outside" d="M391.4,163.25 391.4,201 349.4,223"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="lower-return-strip" fill="#317cba" style="--brace-color: #245f95; --brace-width: 2.25">
+      <g class="leaf" style="--start: 1.45s; --hinge: -90deg; --foot: -0.57735; --lift-x: -0.57735; --lift-y: 1; transform-origin: 217px 425.2px">
+        <polygon points="217,425.2 217,372.5 255.481754,350.310521"/>
+        <path class="inside" d="M217,425.2 217,372.5 255.481754,350.310521"/>
+        <path class="brace" d="M255.481754,350.310521 217,425.2"/>
+        <g class="leaf" style="--start: 1.54s; --hinge: -62.80376deg; --foot: -0.09725; --lift-x: -0.06901; --lift-y: 1.40915; transform-origin: 217px 425.2px">
+          <polygon points="217,425.2 255.481754,350.310521 255.481754,403.060498"/>
+          <path class="brace" d="M217,425.2 255.481754,350.310521 255.481754,403.060498"/>
+          <path class="outside" d="M255.481754,403.060498 217,425.2"/>
+          <g class="leaf" style="--start: 1.63s; --hinge: -90deg; --foot: -0.57735; --lift-x: -0.57735; --lift-y: 1; transform-origin: 255.481754px 403.060498px">
+            <polygon points="255.481754,403.060498 255.481754,350.310521 294,328.1"/>
+            <path class="inside" d="M255.481754,350.310521 294,328.1"/>
+            <path class="brace" d="M294,328.1 255.481754,403.060498 255.481754,350.310521"/>
+            <g class="leaf" style="--start: 1.71s; --hinge: -62.80376deg; --foot: -0.09725; --lift-x: -0.06901; --lift-y: 1.40915; transform-origin: 255.481754px 403.060498px">
+              <polygon points="255.481754,403.060498 294,328.1 294,380.9"/>
+              <path class="brace" d="M255.481754,403.060498 294,328.1"/>
+              <path class="outside" d="M294,328.1 294,380.9 255.481754,403.060498"/>
+            </g>
+          </g>
         </g>
       </g>
     </g>
@@ -221,7 +336,7 @@
   <g id="cm3-emblem" stroke-linejoin="round" stroke-linecap="round">
     <g id="finished-shell">
       <path id="white-backing" fill="#fff" d="M32 112.6 207.6 15.1 391.4 127.2V324.9L217 425.2 32 313.3Z"/>
-      <path fill="url(#left-interior)" d="M79.3 141.3 207.5 67.4V222.7L79.3 287.4Z"/>
+      <path id="left-wall" fill="url(#left-interior)" d="M79.3 141.3 207.5 67.4V222.7L79.3 287.4Z"/>
       <g id="frame">
         <path id="top-rail" fill="#53b2f4" d="M32 112.6 207.6 15.1 391.4 127.2 349.4 152.6 207.5 67.4 79.3 141.3Z"/>
         <path id="left-rail" fill="#369ff3" d="M32 112.6 79.3 141.3V287.4L217 372.5V425.2L32 313.3Z"/>
@@ -233,14 +348,14 @@
         </defs>
         <g fill="none">
           <path clip-path="url(#top-brace-clip)" stroke="#3d88c9" stroke-width="2.35" d="
-            M32 112.6 125.3 114.8 81.7 85 170.7 88.6 127.3 59.7 207.5 67.4 164.5 39
-            249.6 40.7 207.5 67.4 300.8 72 253.6 95.1 345.6 99.3 302.1 124.2 391.4 127.2"/>
+            M32 112.6 125.3 114.783619 78.584408 86.734511 166.737189 90.89744 120.781879 63.304822 207.5 67.4 162.292599 40.256444
+            251.636389 41.957885 207.5 67.4 300.556749 71.794513 256.814395 97.009489 345.547446 99.234432 302.167476 124.240514 391.4 127.2"/>
           <path clip-path="url(#left-brace-clip)" stroke="#1f7ecd" stroke-width="2.25" d="
-            M79.3 141.3 32 189.1 79.3 214.2 32 256.7 79.3 287.4 32 313.3
-            M79.3 287.4V341.9L123.5 314.7V368.6L165.1 340.4V393.8L217 372.5"/>
+            M79.3 141.3 32 164.491119 79.3 193.723 32 211.329619 79.3 240.5615 32 258.168119 79.3 287.4 32 313.3
+            M79.3 287.4V341.910108L126.111845 316.330196V370.224949L172.39524 344.933805V398.220148L217 372.5"/>
           <path clip-path="url(#right-brace-clip)" stroke="#245f95" stroke-width="2.25" d="
-            M391.4 127.2 349.4 187.8 391.4 164.1 349.4 223
-            M217 425.2 255.5 350.3V403.05L294 328.1"/>
+            M391.4 127.2 349.4 186.95 391.4 163.25 349.4 223
+            M217 425.2 255.481754 350.310521V403.060498L294 328.1"/>
           <path stroke="#508ab3" stroke-width="1.7" d="M349.4 223 391.4 201V127.2L207.6 15.1 32 112.6V313.3L217 425.2 294 380.9V328.1"/>
           <path stroke="#4c87b4" stroke-width="1.65" d="M32 112.6 79.3 141.3 207.5 67.4 349.4 152.6 391.4 127.2 M79.3 141.3V287.4L217 372.5 294 328.1 M349.4 223V152.6 M217 372.5V425.2"/>
         </g>
